@@ -40,8 +40,8 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -128,7 +128,7 @@ jobs:
 
       - name: Post the preview URL on the PR
         if: steps.deploy.outputs.url != '' && github.ref_name != 'main'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           URL: ${{ steps.deploy.outputs.url }}
           WORKER_NAME: ${{ steps.target.outputs.name }}
